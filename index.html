@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title> Сергій, з Днем народження!</title>
+
+  <meta property="og:title" content="Вітаємо з Днем народження! Натисніть на зображення 🎁" />
+  <meta property="og:image" content="https://dariatkachenko-prog.github.io/s.dnem.narodzhennia.Sergiy/preview.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://dariatkachenko-prog.github.io/s.dnem.narodzhennia.Sergiy/preview/" />
+  <meta property="og:type" content="website" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Вітаємо з Днем народження! Натисніть на зображення 🎁" />
+  <meta name="twitter:image" content="https://dariatkachenko-prog.github.io/s.dnem.narodzhennia.Sergiy/preview" />
+
+  <meta name="description" content="Вітаємо з Днем народження! Натисніть на зображення 🎁" />
+  <meta name="keywords" content="День народження, привітання, подарунок, сюрприз, святкування" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    :root {
+      --main-font: 'Dancing Script', cursive, sans-serif;
+      --deep-violet: #2E003E;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--main-font);
+      color: var(--deep-violet);
+    }
+
+    .h1-line,
+    .click-text,
+    .congrats-text p {
+      font-family: var(--main-font);
+    }
+
+    .hidden {
+      visibility: hidden;
+      opacity: 0;
+    }
+
+    @media screen and (max-width: 768px) {
+      h1 { font-size: 1.8rem; }
+      .click-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="start-screen" id="start-screen">
+    <div class="start-hint" id="start-hint">Натисніть тут 👇</div>
+    <img src="smiley.png" alt="Смайлик" id="smiley" />
+  </div>
+
+  <div class="card">
+    <h1 id="main-title" class="main-title hidden-title">
+      <span class="h1-line line-single">З Днем Народження Сергій</span>
+    </h1>
+
+    <div class="congrats-wrapper hidden" aria-live="polite">
+      <div class="congrats-text">
+        <div class="congrats-text-inner">
+          <p>
+            <span class="line">Хай кожен день приносить нові можливості,</span><br />
+            <span class="line">У справах буде впевненість і результат.</span><br />
+            <span class="line">Більше натхнення для важливих справ,</span><br />
+            <span class="line">І приємних моментів у кожному дні!</span><br /><br />
+            <span class="line signature">Ваша команда АФ Наша Бухгалтерія!</span>
+          </p>
+        </div>
+      </div>
+      <div class="congrats-photo">
+        <img src="congrats-image.png" alt="Привітальне фото" id="congrats-image" />
+      </div>
+    </div>
+  </div>
+
+  <div class="image-modal hidden" id="image-modal" aria-hidden="true">
+    <button class="image-modal-close" id="image-modal-close" aria-label="Закрити повнорозмірне зображення">×</button>
+    <img src="congrats-image.png" alt="Привітальне фото у повному розмірі" id="image-modal-preview" />
+  </div>
+
+  <audio id="bg-music" src="music.mp3" loop playsinline webkit-playsinline preload="auto"></audio>
+  <audio id="open-sound" src="open.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
